@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!--
+  VITROX ESPEJOS LED · demo
+  -------------------------------------
+  Página única hecha con HTML + CSS + JavaScript (sin frameworks).
+  - css/estilos.css → colores, diseño, animaciones y versión celular
+  - js/main.js      → datos (modelos, fotos, preguntas), WhatsApp, ventanas, cotizador
+  - img/            → fotos
+
+  Busca la palabra  PENDIENTE  para ver todo lo que falta confirmar con el cliente.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== SEO básico: lo que Google muestra en los resultados ===== -->
+  <title>Vitrox Espejos LED | Espejos LED a medida en Cochabamba</title>
+  <meta name="description" content="Espejos LED en Cochabamba desde Bs 400. Modelos con entrega inmediata, espejos a medida y personalizados, instalación profesional, entrega a domicilio y envíos. Cotiza por WhatsApp.">
+  <meta name="theme-color" content="#0d1014">
+  <!-- DEMO: que Google no la indexe todavía. Quitar esta línea al publicar la web final. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Open Graph: cómo se ve el enlace al compartirlo en WhatsApp o Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vitrox Espejos LED · Cochabamba">
+  <meta property="og:description" content="Espejos LED desde Bs 400, a medida y con instalación profesional.">
+  <meta property="og:image" content="img/oficina-capsula.jpg"> <!-- PENDIENTE: usar URL completa con el dominio -->
+  <meta property="og:locale" content="es_BO">
+
+  <!-- Datos estructurados (Schema.org): le dicen a Google que es un negocio local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeGoodsStore",
+    "name": "Vitrox Espejos LED",
+    "description": "Espejos LED con entrega inmediata, a medida y personalizados. Instalación profesional, entrega a domicilio y envíos.",
+    "telephone": "+591 60702084",
+    "priceRange": "Desde Bs 400",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Tarija esquina Buenos Aires",
+      "addressLocality": "Cochabamba",
+      "addressCountry": "BO"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "10:00",
+      "closes": "19:00"
+    }],
+    "hasMap": "https://maps.app.goo.gl/H95agFu7vEhWo3PDA",
+    "areaServed": "Bolivia"
+  }
+  </script>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Carga primero la foto de portada para que aparezca rápido -->
+  <link rel="preload" as="image" href="img/oficina-capsula.jpg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Enlace para quien navega con teclado: salta directo al contenido -->
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ================= CABECERA ================= -->
+  <header class="cabecera" id="cabecera">
+    <a href="#inicio" class="marca" aria-label="Vitrox Espejos LED, ir al inicio">
+      <img src="img/logo-v.jpg" alt="" width="44" height="36">
+      <span>VITROX <small>Espejos LED</small></span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
+
+    <nav id="menu" class="menu" aria-label="Secciones">
+      <a href="#modelos">Modelos</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a class="btn btn-wa btn-chico" href="#cotizar">Cotizar</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <p class="etiqueta">Cochabamba · Entrega inmediata y a medida</p>
+        <h1>Espejos LED que <span class="brilla">encienden</span> tu espacio</h1>
+        <p class="lema">Diseño que refleja elegancia y calidad.</p>
+        <p>Modelos listos <strong>desde Bs 400</strong> y espejos <strong>a medida y personalizados</strong> para casas, oficinas y edificios. Con instalación profesional, entrega a domicilio y envíos.</p>
+
+        <div class="botones">
+          <!-- data-wa = mensaje que se escribe solo en WhatsApp (lo usa js/main.js) -->
+          <a class="btn btn-wa" href="#" data-wa="Hola Vitrox, vi su página web y quiero información sobre sus espejos LED.">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Escribir por WhatsApp
+          </a>
+          <a class="btn btn-borde" href="#modelos">Ver modelos</a>
+        </div>
+      </div>
+
+      <figure class="hero-foto">
+        <!-- La clase "encender" hace la animación de luz que se prende (ver CSS) -->
+        <img class="encender" src="img/oficina-capsula.jpg" width="604" height="545"
+             alt="Espejo LED tipo cápsula con luz cálida instalado en una oficina" fetchpriority="high">
+        <figcaption>Cápsula con luz trasera cálida · oficina</figcaption>
+      </figure>
+
+      <!-- Datos rápidos (todos confirmados por el cliente / Google Maps) -->
+      <ul class="datos">
+        <li><strong>Bs 400</strong><span>precio desde</span></li>
+        <li><strong>Lun a sáb</strong><span>10:00 a 19:00</span></li>
+        <li><strong>A medida</strong><span>y personalizados</span></li>
+        <li><strong>Instalación</strong><span>domicilio y envíos</span></li>
+      </ul>
+    </section>
+
+    <!-- ================= POR QUÉ ELEGIRNOS ================= -->
+    <section class="seccion" id="porque">
+      <h2 class="revelar">Por qué elegir Vitrox</h2>
+      <div class="beneficios">
+        <article class="revelar">
+          <svg class="ico-grande" aria-hidden="true"><use href="#i-luz"/></svg>
+          <h3>Iluminación LED</h3>
+          <p>Luz cálida para ambientes acogedores o fría para ver cada detalle.</p>
+        </article>
+        <article class="revelar">
+          <svg class="ico-grande" aria-hidden="true"><use href="#i-forma"/></svg>
+          <h3>Diseños modernos</h3>
+          <p>Redondos, cápsula, rectangulares, orgánicos y con diseños grabados.</p>
+        </article>
+        <article class="revelar">
+          <svg class="ico-grande" aria-hidden="true"><use href="#i-escudo"/></svg>
+          <h3>Materiales premium</h3>
+          <p>Garantía de calidad en cada detalle.</p>
+          <!-- PENDIENTE: ¿cuántos meses de garantía dan? Si lo confirman, ponerlo aquí -->
+        </article>
+        <article class="revelar">
+          <svg class="ico-grande" aria-hidden="true"><use href="#i-herramienta"/></svg>
+          <h3>Instalación profesional</h3>
+          <p>Lo dejamos colgado, conectado y funcionando en tu pared.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= COMPARADOR DE LUZ ================= -->
+    <section class="seccion oscura comparador-sec">
+      <div class="revelar">
+        <h2>Cálida o fría: mira la diferencia</h2>
+        <p class="intro">Arrastra el control sobre la foto. El color de la luz cambia todo el ambiente.</p>
+        <ul class="lista-check">
+          <li><strong>Cálida:</strong> relajante, ideal para baños de casa y dormitorios.</li>
+          <li><strong>Fría:</strong> nítida, ideal para maquillarse, oficinas y locales.</li>
+        </ul>
+        <p class="nota-peq">Simulación sobre la foto de un trabajo real.</p>
+      </div>
+
+      <!-- Dos copias de la misma foto, una encima de otra.
+           JS cambia la variable --corte y el CSS recorta la de arriba. -->
+      <div class="comparador revelar" id="comparador" style="--corte:50%">
+        <img class="luz-fria" src="img/bano-grande-neutro.jpg" alt="Baño con espejo LED grande, comparando luz cálida y fría" width="626" height="506" loading="lazy">
+        <img class="luz-calida" src="img/bano-grande-neutro.jpg" alt="" width="626" height="506" loading="lazy">
+        <span class="chip izq">Cálida</span>
+        <span class="chip der">Fría</span>
+        <span class="divisor" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" id="rangoLuz" aria-label="Comparar luz cálida y fría">
+      </div>
+    </section>
+
+    <!-- ================= MODELOS ================= -->
+    <section class="seccion" id="modelos">
+      <div class="titulo-fila revelar">
+        <div>
+          <h2>Modelos de espejo</h2>
+          <p class="intro">Toca un modelo para verlo en grande y probar el color de luz. Si no encuentras tu medida, lo fabricamos.</p>
+        </div>
+        <!-- Filtros: los botones se crean desde js/main.js -->
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar modelos"></div>
+      </div>
+      <div class="tarjetas" id="listaModelos"></div>
+    </section>
+
+    <!-- ================= GALERÍA ================= -->
+    <section class="seccion oscura" id="trabajos">
+      <h2 class="revelar">Trabajos instalados</h2>
+      <p class="intro revelar">Casas, departamentos y oficinas. Toca una foto para ampliarla.</p>
+      <div class="galeria" id="galeria"></div>
+    </section>
+
+    <!-- ================= EMPRESAS Y EDIFICIOS ================= -->
+    <section class="seccion empresas" id="empresas">
+      <div class="revelar">
+        <p class="etiqueta">Empresas · Edificios · Constructoras</p>
+        <h2>Proyectos por contrato</h2>
+        <p>Trabajamos con edificios, empresas y particulares. Para proyectos de varios espejos vamos a medir, te damos una cotización por volumen y coordinamos la instalación con tu obra.</p>
+        <ol class="pasos-mini">
+          <li>Visita técnica y toma de medidas</li>
+          <li>Propuesta con modelos y precio por cantidad</li>
+          <li>Fabricación e instalación según el avance de la obra</li>
+        </ol>
+        <!-- PENDIENTE: si el cliente lo autoriza, poner logos o nombres de edificios/empresas donde trabajó -->
+      </div>
+
+      <form class="caja-form revelar" id="formVisita" novalidate>
+        <h3>Pedir visita técnica</h3>
+        <label>Empresa o edificio *
+          <input name="empresa" required autocomplete="organization">
+        </label>
+        <label>Persona de contacto *
+          <input name="contacto" required autocomplete="name">
+        </label>
+        <div class="fila">
+          <label>Cantidad aprox.
+            <input name="cantidad" type="number" min="1" inputmode="numeric">
+          </label>
+          <label>Tipo de proyecto
+            <select name="tipo">
+              <option>Edificio / departamentos</option>
+              <option>Oficinas</option>
+              <option>Hotel</option>
+              <option>Local comercial</option>
+              <option>Otro</option>
+            </select>
+          </label>
+        </div>
+        <label>Zona o dirección de la obra
+          <input name="zona">
+        </label>
+        <p class="error" aria-live="polite"></p>
+        <button class="btn btn-wa" type="submit">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Enviar por WhatsApp
+        </button>
+      </form>
+    </section>
+
+    <!-- ================= COTIZADOR ================= -->
+    <section class="seccion oscura" id="cotizar">
+      <div class="cotizar-grid">
+        <div class="revelar">
+          <h2>Cotiza tu espejo a medida</h2>
+          <p class="intro">Llena lo que sepas. Tu mensaje se arma en vivo; al enviar se abre WhatsApp y solo tocas enviar.</p>
+
+          <ol class="pasos">
+            <!-- PENDIENTE: confirmar que el proceso y el anticipo son así -->
+            <li><strong>Cotiza</strong> Medidas, forma y una foto del lugar.</li>
+            <li><strong>Confirma</strong> Precio y plazo; se deja un anticipo.</li>
+            <li><strong>Fabricamos</strong> Tu espejo con el diseño elegido.</li>
+            <li><strong>Recibe</strong> Instalación, domicilio o envío.</li>
+          </ol>
+        </div>
+
+        <form class="caja-form revelar" id="formCotizar">
+          <label>Forma del espejo
+            <select name="forma" id="selForma"></select>
+          </label>
+
+          <div class="fila">
+            <label>Ancho (cm)
+              <input name="ancho" type="number" min="10" max="400" inputmode="numeric" placeholder="60">
+            </label>
+            <label>Alto (cm)
+              <input name="alto" type="number" min="10" max="400" inputmode="numeric" placeholder="80">
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Color de luz</legend>
+            <label class="opcion"><input type="radio" name="luz" value="Cálida" checked> Cálida</label>
+            <label class="opcion"><input type="radio" name="luz" value="Fría"> Fría</label>
+            <label class="opcion"><input type="radio" name="luz" value="No sé, quiero asesoría"> No sé</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>¿Cómo lo recibes?</legend>
+            <label class="opcion"><input type="radio" name="entrega" value="Con instalación" checked> Con instalación</label>
+            <label class="opcion"><input type="radio" name="entrega" value="Entrega a domicilio"> A domicilio</label>
+            <label class="opcion"><input type="radio" name="entrega" value="Envío a otra ciudad"> Envío</label>
+            <label class="opcion"><input type="radio" name="entrega" value="Recojo en tienda"> Recojo en tienda</label>
+          </fieldset>
+
+          <div class="fila">
+            <label>Zona o ciudad
+              <input name="zona" placeholder="Ej.: Zona Norte">
+            </label>
+            <label>Tu nombre
+              <input name="nombre" autocomplete="name">
+            </label>
+          </div>
+          <label>Detalles (opcional)
+            <textarea name="detalle" rows="2" placeholder="Ej.: para baño de visitas, marco negro…"></textarea>
+          </label>
+
+          <!-- Vista previa del mensaje: se actualiza mientras escribes -->
+          <div class="vista-mensaje">
+            <span>Tu mensaje</span>
+            <pre id="previaMensaje"></pre>
+          </div>
+          <p class="nota-peq">¿Tienes foto del lugar? Adjúntala en el chat después de enviar.</p>
+
+          <button class="btn btn-wa" type="submit">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Enviar cotización por WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= RESEÑAS ================= -->
+    <section class="seccion" id="resenas">
+      <h2 class="revelar">Lo que dicen nuestros clientes</h2>
+      <!-- Las reseñas se cargan desde el arreglo "resenas" en js/main.js.
+           PENDIENTE: copiar ahí reseñas REALES (por ejemplo de Google Maps) con permiso. Nunca inventarlas. -->
+      <div class="resenas" id="listaResenas"></div>
+      <a class="btn btn-borde revelar" href="https://maps.app.goo.gl/H95agFu7vEhWo3PDA" target="_blank" rel="noopener">Ver opiniones en Google Maps</a>
+    </section>
+
+    <!-- ================= PREGUNTAS FRECUENTES ================= -->
+    <section class="seccion oscura" id="preguntas">
+      <h2 class="revelar">Preguntas frecuentes</h2>
+      <!-- <details> abre y cierra sin JavaScript. Las preguntas vienen de js/main.js -->
+      <div class="faq" id="listaFaq"></div>
+    </section>
+
+    <!-- ================= UBICACIÓN ================= -->
+    <section class="seccion ubicacion" id="ubicacion">
+      <div class="revelar">
+        <h2>Visítanos en la tienda</h2>
+        <p class="direccion">Calle Tarija y Buenos Aires<br>Cochabamba, Bolivia</p>
+        <table class="horario">
+          <caption class="sr">Horario de atención</caption>
+          <tr><th scope="row">Lunes a sábado</th><td>10:00 a 19:00</td></tr>
+          <tr><th scope="row">Domingo</th><td>Cerrado</td></tr> <!-- PENDIENTE: confirmar domingo -->
+        </table>
+        <p id="estadoTienda" class="estado"></p>
+        <p>WhatsApp: <a href="#" data-wa="Hola Vitrox, quiero información.">607 02084</a></p>
+        <div class="botones">
+          <a class="btn btn-borde" href="https://maps.app.goo.gl/H95agFu7vEhWo3PDA" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Cómo llegar
+          </a>
+          <a class="btn btn-wa" href="#" data-wa="Hola Vitrox, quiero visitar la tienda. ¿Qué modelos tienen disponibles hoy?">Preguntar disponibilidad</a>
+        </div>
+      </div>
+      <figure class="foto-tienda revelar">
+        <img src="img/capsulas-dobles.jpg" width="622" height="598" loading="lazy" alt="Dos espejos LED tipo cápsula sobre un lavamanos doble">
+      </figure>
+    </section>
+  </main>
+
+  <!-- ================= PIE ================= -->
+  <footer class="pie">
+    <div class="marca">
+      <img src="img/logo-v.jpg" alt="" width="44" height="36" loading="lazy">
+      <span>VITROX <small>Espejos LED</small></span>
+    </div>
+    <!-- PENDIENTE: reemplazar "#" por los enlaces reales de cada red -->
+    <nav class="redes" aria-label="Redes sociales">
+      <a href="#" target="_blank" rel="noopener">Facebook</a>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+    <p>© <span id="anio"></span> Vitrox Espejos LED · Cochabamba, Bolivia</p>
+  </footer>
+
+  <!-- Barra de acciones: fija abajo en celular, botón flotante en computadora -->
+  <div class="barra-accion">
+    <a href="#" data-wa="Hola Vitrox, quiero información sobre sus espejos LED." class="accion-wa" aria-label="Escribir por WhatsApp">
+      <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span>
+    </a>
+    <a href="#cotizar" class="accion-sec">Cotizar</a>
+    <a href="https://maps.app.goo.gl/H95agFu7vEhWo3PDA" target="_blank" rel="noopener" class="accion-sec">Cómo llegar</a>
+  </div>
+
+  <!-- ================= VENTANA EMERGENTE (vista previa / foto ampliada) =================
+       <dialog> es un elemento nativo de HTML para ventanas modales. -->
+  <dialog id="visor" class="visor" aria-labelledby="visorTitulo">
+    <button class="cerrar" id="visorCerrar" aria-label="Cerrar">✕</button>
+    <div class="visor-cuerpo">
+      <div class="visor-foto">
+        <img id="visorImg" src="data:," alt="">
+        <button class="nav ant" id="visorAnt" aria-label="Anterior">‹</button>
+        <button class="nav sig" id="visorSig" aria-label="Siguiente">›</button>
+      </div>
+      <div class="visor-info">
+        <h3 id="visorTitulo"></h3>
+        <p id="visorTexto"></p>
+        <!-- Solo se muestra en modelos: cambia el tono de la foto -->
+        <div id="visorLuz" class="filtros" role="group" aria-label="Probar color de luz">
+          <button type="button" data-luz="calida" aria-pressed="true">Luz cálida</button>
+          <button type="button" data-luz="fria" aria-pressed="false">Luz fría</button>
+        </div>
+        <p id="visorNota" class="nota-peq">Vista simulada sobre la foto.</p>
+        <a id="visorWa" class="btn btn-wa" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= ÍCONOS SVG =================
+       Se dibujan una vez aquí y se reutilizan con <use href="#id">. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-luz" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="17" y="11" width="14" height="26" rx="7" fill="currentColor" opacity=".25"/></symbol>
+    <symbol id="i-forma" viewBox="0 0 48 48"><circle cx="16" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="26" y="20" width="16" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 48 48"><path d="M24 5 9 11v11c0 10 6.5 17 15 21 8.5-4 15-11 15-21V11Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m17 24 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-herramienta" viewBox="0 0 48 48"><path d="M30 8a9 9 0 0 0-8.5 12L8 33.5l6.5 6.5L28 26.5A9 9 0 0 0 40 18l-6 2-4-4 2-6a9 9 0 0 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
